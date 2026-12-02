@@ -573,6 +573,8 @@ QUALITY  Pmax -1 MFmin -1 MFmax -1 RMS -1 Nphs -1 Gap -1 Dist -1 Mamp -9.90 0 Md
 
 20250903 GridCut - Added GridCut program to extract a sub-region from a 3D grid and save to disk as new 3D grid. TODO: Document GT_GridCut
 
+20251027 NLLoc - Added support for comma-separated, alternative travel-time grids path/root. NLLoc will use the first grid which passes tests, including check that the travel-time grid volume is fully contained within the LOCGRID search volume. This functionality allow, e.g., use of station 3D travel-time grids when the station is within the location search volume, and 2D (1D model) travel-time grids for the same station when it is outside the location search volume.
+
 20260119 NLLoc octtree/octtree.c - Bug fix:  New function _getScatterSampleResultTreeAtLevels_() added. The purpose of this function
     is to keep the stack frame of getScatterSampleResultTreeAtLevels() free of local variables, so that excessive recursion caused by
     a deep tree does not lead to a SIGSEGV due to stack memory exhaustion.
@@ -597,3 +599,8 @@ QUALITY  Pmax -1 MFmin -1 MFmax -1 RMS -1 Nphs -1 Gap -1 Dist -1 Mamp -9.90 0 Md
 20261123 NLL - Misc bug fixes, by Mustafa Çomoğlu (ML Claude). See https://github.com/ut-beg-texnet/NonLinLoc/pull/97
 
 20261124 NLL - GetHypLoc: do not write MapProjStr[-1] when n_proj = -1 fixes, by Mustafa Çomoğlu (ML Claude). See https://github.com/ut-beg-texnet/NonLinLoc/pull/98
+
+20261125 NLL - tests: round-trip test of the map projections, by Mustafa Çomoğlu (ML Claude). See https://github.com/ut-beg-texnet/NonLinLoc/pull/99
+
+20261130 NLL - Cut too-long words read with scanf "%s", with a warning, by Mustafa Çomoğlu (ML Claude). See https://github.com/ut-beg-texnet/NonLinLoc/pull/100
+
