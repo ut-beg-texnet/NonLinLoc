@@ -90,7 +90,7 @@ int ReadGraphicsInput(FILE* fp_input, char* param, char* line, int istat)
 
 	/* read mapline params */
 	if (strncmp(param, "MAPLINE", 7) == 0)
-		if ((istat = get_maplines(strchr(line, ' ') + 1)) < 0)
+		if ((istat = get_maplines(KeywordArgs(line) + 1)) < 0)
 			fprintf(stderr, "Error reading mapline parameters.\n");
 
 	return(istat);

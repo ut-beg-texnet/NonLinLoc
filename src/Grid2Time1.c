@@ -1162,7 +1162,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read include file params and set input to include file */
 
         if (strcmp(param, "INCLUDE") == 0)
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include = 0;
@@ -1172,7 +1172,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read control params */
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading control params.");
             else
                 flag_control = 1;
@@ -1182,7 +1182,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read grid mode names */
 
         if (strcmp(param, "GTMODE") == 0) {
-            if ((istat = get_grid_mode(strchr(line, ' '))) < 0)
+            if ((istat = get_grid_mode(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Grid2Time grid mode.");
             else
                 flag_grid_mode = 1;
@@ -1191,7 +1191,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read file names */
 
         if (strcmp(param, "GTFILES") == 0) {
-            if ((istat = get_gt_files(strchr(line, ' '))) < 0)
+            if ((istat = get_gt_files(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Grid2Time file names.");
             else
                 flag_outfile = 1;
@@ -1200,7 +1200,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read source params */
 
         if (strcmp(param, "GTSRCE") == 0) {
-            if ((istat = GetNextSource(strchr(line, ' '))) < 0) {
+            if ((istat = GetNextSource(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading source params:");
                 nll_puterr(line);
             } else
@@ -1213,7 +1213,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read source params */
 
         if (strcmp(param, "GTLINESRCE") == 0) {
-            if ((istat = GetNextLineSource(strchr(line, ' '))) < 0) {
+            if ((istat = GetNextLineSource(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading line sensor params:");
                 nll_puterr(line);
             } else
@@ -1222,7 +1222,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
 
 
         if (strcmp(param, "GTGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0)
+            if ((istat = get_grid(KeywordArgs(line))) < 0)
                 fprintf(stderr,
                     "ERROR: reading grid parameters.");
             else
@@ -1233,7 +1233,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read PodLec FD params */
 
         if (strcmp(param, "GT_PLFD") == 0) {
-            if ((istat = get_gt_plfd(strchr(line, ' '))) < 0)
+            if ((istat = get_gt_plfd(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Podvin-Lecomte params.");
             else
                 flag_plfd = 1;
@@ -1243,7 +1243,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read Wavefront params */
 
         if (strcmp(param, "GT_WAVEFRONT_RAY") == 0) {
-            if ((istat = get_gt_wavefront(strchr(line, ' '))) < 0)
+            if ((istat = get_gt_wavefront(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading wavefront-ray params.");
             else
                 flag_wavefront = 1;
@@ -1253,7 +1253,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /* read FTeik-Eikonal-Solver params */
 
         if (strcmp(param, "GT_FTEIK") == 0) {
-            if ((istat = get_gt_fteik3d(strchr(line, ' '))) < 0)
+            if ((istat = get_gt_fteik3d(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading FTeik-Eikonal-Solver params.");
             else
                 flag_fteik3d = 1;
@@ -1263,7 +1263,7 @@ int ReadGrid2TimeInput(FILE* fp_input) {
         /*read transform params */
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading transformation parameters.");
             else
                 flag_trans = 1;

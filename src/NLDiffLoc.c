@@ -802,7 +802,7 @@ int ReadNLDiffLoc_Input(FILE * fp_input) {
         /* read include file params and set input to include file */
 
         if (strcmp(param, "INCLUDE") == 0)
-            if ((istat = GetIncludeFile(strchr(line, ' '), &fp_input)) < 0) {
+            if ((istat = GetIncludeFile(KeywordArgs(line), &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
             }
 
@@ -810,7 +810,7 @@ int ReadNLDiffLoc_Input(FILE * fp_input) {
         /* read hypocenter file name */
 
         if (strcmp(param, "DLOC_HYPFILE") == 0) {
-            if ((istat = GetNLDiffLoc_HypFile(strchr(line, ' '))) < 0)
+            if ((istat = GetNLDiffLoc_HypFile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLDiffLoc hypocenter file name.");
             else
                 flag_hypofile = 1;
@@ -820,7 +820,7 @@ int ReadNLDiffLoc_Input(FILE * fp_input) {
         /* read search type */
 
         if (strcmp(param, "DLOC_SEARCH") == 0) {
-            if ((istat = GetNLDiffLoc_SearchType(strchr(line, ' '))) < 0)
+            if ((istat = GetNLDiffLoc_SearchType(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLDiffLoc search type.");
             else
                 flag_search = 1;

@@ -164,7 +164,7 @@ int ReadNLLoc_Input(FILE* fp_input, char** param_line_array, int n_param_lines) 
 
         /*
            if (strcmp(param, "INCLUDE") == 0)
-            if ((istat = GetIncludeFile(strchr(line, ' '), &fp_input)) < 0) {
+            if ((istat = GetIncludeFile(KeywordArgs(line), &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include_file = 0;
             }
@@ -180,7 +180,7 @@ patch below fixes this problem.
          */
 
         if (strcmp(param, "INCLUDE") == 0) {
-            if ((istat = GetIncludeFile(strchr(line, ' '), &fp_input)) < 0) {
+            if ((istat = GetIncludeFile(KeywordArgs(line), &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include_file = 0;
             } else
@@ -193,7 +193,7 @@ patch below fixes this problem.
         /* read control params */
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading control params.");
             else
                 flag_control = 1;
@@ -202,7 +202,7 @@ patch below fixes this problem.
         /* read transform params */
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading transformation parameters.");
             else
                 flag_trans = 1;
@@ -212,7 +212,7 @@ patch below fixes this problem.
         /* read grid params */
 
         if (strcmp(param, "LOCGRID") == 0) {
-            if ((istat = GetNLLoc_Grid(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Grid(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading grid parameters.");
             else
                 flag_grid = 1;
@@ -222,7 +222,7 @@ patch below fixes this problem.
         /* read file names */
 
         if (strcmp(param, "LOCFILES") == 0) {
-            if ((istat = GetNLLoc_Files(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Files(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLLoc output file name.");
             else
                 flag_outfile = 1;
@@ -232,7 +232,7 @@ patch below fixes this problem.
         /* read output file types names */
 
         if (strcmp(param, "LOCHYPOUT") == 0) {
-            if ((istat = GetNLLoc_HypOutTypes(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_HypOutTypes(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLLoc hyp output file types.");
             else
                 flag_hyptype = 1;
@@ -242,7 +242,7 @@ patch below fixes this problem.
         /* read search type */
 
         if (strcmp(param, "LOCSEARCH") == 0) {
-            if ((istat = GetNLLoc_SearchType(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_SearchType(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLLoc search type.");
             else
                 flag_search = 1;
@@ -253,7 +253,7 @@ patch below fixes this problem.
         // 20190510 AJL - added
 
         if (strcmp(param, "LOCPRIOR") == 0) {
-            if ((istat = GetNLLoc_PdfGrid(strchr(line, ' '), PDF_GRID_PRIOR)) < 0)
+            if ((istat = GetNLLoc_PdfGrid(KeywordArgs(line), PDF_GRID_PRIOR)) < 0)
                 nll_puterr("ERROR: reading NLLoc search prior PDF.");
             else
                 flag_prior = 1;
@@ -264,7 +264,7 @@ patch below fixes this problem.
         // 201900610 AJL - added
 
         if (strcmp(param, "LOCPOSTERIOR") == 0) {
-            if ((istat = GetNLLoc_PdfGrid(strchr(line, ' '), PDF_GRID_POSTERIOR)) < 0)
+            if ((istat = GetNLLoc_PdfGrid(KeywordArgs(line), PDF_GRID_POSTERIOR)) < 0)
                 if (istat == -9) {
                     ok_search_pdf = 0;
                 } else {
@@ -277,7 +277,7 @@ patch below fixes this problem.
         /* read method */
 
         if (strcmp(param, "LOCMETH") == 0) {
-            if ((istat = GetNLLoc_Method(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Method(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLLoc method.");
             else
                 flag_method = 1;
@@ -288,7 +288,7 @@ patch below fixes this problem.
 
         if (strcmp(param, "LOCFIXOTIME") == 0) {
             if ((istat = GetNLLoc_FixOriginTime(
-                    strchr(line, ' '))) < 0)
+                    KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading NLLoc fixed origin time params.");
             else
                 flag_otime = 1;
@@ -298,7 +298,7 @@ patch below fixes this problem.
         /* read phase identifier values */
 
         if (strcmp(param, "LOCPHASEID") == 0) {
-            if ((istat = GetPhaseID(strchr(line, ' '))) < 0)
+            if ((istat = GetPhaseID(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading phase identifier values.");
             else
                 flag_phase_id = 1;
@@ -308,7 +308,7 @@ patch below fixes this problem.
         /* read station distance weighting values */
 
         if (strcmp(param, "LOCSTAWT") == 0) {
-            if ((istat = GetStaWeight(strchr(line, ' '))) < 0)
+            if ((istat = GetStaWeight(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading station distance weighting values.");
             else
                 flag_sta_wt = 1;
@@ -318,7 +318,7 @@ patch below fixes this problem.
         /* read quality2error values */
 
         if (strcmp(param, "LOCQUAL2ERR") == 0) {
-            if ((istat = GetQuality2Err(strchr(line, ' '))) < 0)
+            if ((istat = GetQuality2Err(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading quality2error values.");
             else
                 flag_qual2err = 1;
@@ -328,7 +328,7 @@ patch below fixes this problem.
         /* read comment */
 
         if (strcmp(param, "LOCCOM") == 0) {
-            snprintf(Hypocenter.comment, sizeof(Hypocenter.comment), "%s", strchr(line, ' ') + 1);
+            snprintf(Hypocenter.comment, sizeof(Hypocenter.comment), "%s", KeywordArgs(line) + 1);
             //*(strchr(Hypocenter.comment, '\n')) = '\0';
             TrimString(Hypocenter.comment);
             snprintf(MsgStr, sizeof(MsgStr), "LOCCOMMENT:  %s\n", Hypocenter.comment);
@@ -340,7 +340,7 @@ patch below fixes this problem.
         /* read signature */
 
         if (strcmp(param, "LOCSIG") == 0) {
-            snprintf(LocSignature, sizeof(LocSignature), "%s", strchr(line, ' ') + 1);
+            snprintf(LocSignature, sizeof(LocSignature), "%s", KeywordArgs(line) + 1);
             //*(strchr(LocSignature, '\n')) = '\0';
             TrimString(LocSignature);
             snprintf(MsgStr, sizeof(MsgStr), "LOCSIGNATURE:  %s\n",
@@ -353,7 +353,7 @@ patch below fixes this problem.
         /* read gauss params */
 
         if (strcmp(param, "LOCGAU2") == 0) {
-            if ((istat = GetNLLoc_Gaussian2(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Gaussian2(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Gaussian2 parameters.");
             else
                 flag_gauss2 = 1;
@@ -363,7 +363,7 @@ patch below fixes this problem.
         /* read gauss params */
 
         if (strcmp(param, "LOCGAU") == 0) {
-            if ((istat = GetNLLoc_Gaussian(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Gaussian(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Gaussian parameters.");
             else
                 flag_gauss = 1;
@@ -374,7 +374,7 @@ patch below fixes this problem.
         /* read phase statistics params */
 
         if (strcmp(param, "LOCPHSTAT") == 0) {
-            if ((istat = GetNLLoc_PhaseStats(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_PhaseStats(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Phase Statistics parameters.");
             else
                 flag_phstat = 1;
@@ -384,7 +384,7 @@ patch below fixes this problem.
         /* read take-off angles params */
 
         if (strcmp(param, "LOCANGLES") == 0) {
-            if ((istat = GetNLLoc_Angles(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Angles(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Take-off Angles parameters.");
             else
                 flag_angles = 1;
@@ -394,7 +394,7 @@ patch below fixes this problem.
         /* read magnitude calculation params */
 
         if (strcmp(param, "LOCMAG") == 0) {
-            if ((istat = GetNLLoc_Magnitude(strchr(line, ' '))) < 0)
+            if ((istat = GetNLLoc_Magnitude(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Magnitude Calculation parameters.");
             else
                 flag_mag = 1;
@@ -404,7 +404,7 @@ patch below fixes this problem.
         /* read component params */
 
         if (strcmp(param, "LOCCMP") == 0) {
-            if ((istat = GetCompDesc(strchr(line, ' '))) < 0)
+            if ((istat = GetCompDesc(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Component description parameters.");
             else
                 flag_comp = 1;
@@ -414,7 +414,7 @@ patch below fixes this problem.
         /* read alias params */
 
         if (strcmp(param, "LOCALIAS") == 0) {
-            if ((istat = GetLocAlias(strchr(line, ' '))) < 0)
+            if ((istat = GetLocAlias(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Alias parameters.");
             else
                 flag_alias = 1;
@@ -424,7 +424,7 @@ patch below fixes this problem.
         /* read exclude params */
 
         if (strcmp(param, "LOCEXCLUDE") == 0) {
-            if ((istat = GetLocExclude(strchr(line, ' '))) < 0)
+            if ((istat = GetLocExclude(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Exclude parameters.");
             else
                 flag_exclude = 1;
@@ -434,7 +434,7 @@ patch below fixes this problem.
         /* read exclude params */
 
         if (strcmp(param, "LOCINCLUDE") == 0) {
-            if ((istat = GetLocInclude(strchr(line, ' '))) < 0)
+            if ((istat = GetLocInclude(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Include parameters.");
             else
                 flag_include = 1;
@@ -444,7 +444,7 @@ patch below fixes this problem.
         /* read station time delay params */
 
         if (strcmp(param, "LOCDELAY") == 0) {
-            if ((istat = GetTimeDelays(strchr(line, ' '))) < 0)
+            if ((istat = GetTimeDelays(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Time Delay parameters.");
             else
                 flag_time_delay = 1;
@@ -454,7 +454,7 @@ patch below fixes this problem.
         /* read surface time delay params */
 
         if (strcmp(param, "LOCTOPO_SURFACE") == 0) {
-            if ((istat = GetTopoSurface(strchr(line, ' '))) < 0)
+            if ((istat = GetTopoSurface(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Topo Surface parameters.");
             else
                 flag_topo_surface = 1;
@@ -464,7 +464,7 @@ patch below fixes this problem.
         /* read surface time delay params */
 
         if (strcmp(param, "LOCDELAY_SURFACE") == 0) {
-            if ((istat = GetTimeDelaySurface(strchr(line, ' '))) < 0)
+            if ((istat = GetTimeDelaySurface(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Time Delay Surface parameters.");
             else
                 flag_time_delay_surface = 1;
@@ -474,7 +474,7 @@ patch below fixes this problem.
         /* read station elevation correction params */
 
         if (strcmp(param, "LOCELEVCORR") == 0) {
-            if ((istat = GetElevCorr(strchr(line, ' '))) < 0)
+            if ((istat = GetElevCorr(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Elevation Correction parameters.");
             else
                 flag_elev_corr = 1;
@@ -484,7 +484,7 @@ patch below fixes this problem.
         /* read source params */
 
         if (strcmp(param, "LOCSRCE") == 0 || strcmp(param, "GTSRCE") == 0) {
-            if ((istat = GetNextSource(strchr(line, ' '))) < 0) {
+            if ((istat = GetNextSource(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading source params:");
                 nll_puterr(line);
             } else

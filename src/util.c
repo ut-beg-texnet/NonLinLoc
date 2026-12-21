@@ -231,3 +231,29 @@ int CopyWordCut(char *dest, size_t dest_size, const char *word, const char *what
 
 	return(1);
 }
+
+
+
+/** function to find the arguments that follow the keyword of a control statement line ***/
+// 20261222 Bug fix (Mustafa Comoglu & Claude): callers used strchr(line, ' '), which is NULL if there is no space
+//   after the keyword (e.g. "GTMODE" alone on its line), and then crashed.
+// Returns the same as strchr(line, ' ') if there is a space, or the tab if there is only a tab after the keyword.
+// If there are no arguments, stops with an error, since many keywords would otherwise be accepted with empty values.
+
+char *KeywordArgs(char *line) {
+
+    char *args = strchr(line, ' ');
+    if (args != NULL)
+        return (args);
+
+    args = line + strspn(line, "\t\r\n");
+    int len_keyword = strcspn(args, "\t\r\n");
+    char *keyword = args;
+    args += len_keyword;
+    if (args[strspn(args, "\t\r\n")] != '\0')
+        return (args);
+
+    fprintf(stderr, "%s: ERROR: control statement has no arguments: %.*s\n", prog_name, len_keyword, keyword);
+    fflush(stderr);
+    exit(-100); // EXIT_ERROR_MISC in GridLib.h
+}

@@ -218,3 +218,19 @@ Planned extensions:
 - NLL-coherence stage (needs the Python/obspy env) — run + validate + visualise
   via the companion [NLL-SSST Studio](https://github.com/comoglu/nll-ssst-studio).
 - Additional sample datasets and a larger event set.
+
+## `run_test_keyword_no_args.sh`
+
+Runs each program that reads a control file with each of its control keywords
+alone on its line, e.g. `GTMODE` with no arguments, with and without a final
+newline. The program must stop with the error
+`control statement has no arguments: <keyword>`; before, it crashed (segfault).
+The keywords are taken from the source files, so new ones are included
+automatically. Needs no input data and takes a few seconds.
+
+Not covered: `Grid2GMT` (needs more command line arguments) and `NLDiffLoc`
+(needs a complete NLLoc control file first). They use the same function.
+
+```bash
+tests/run_test_keyword_no_args.sh
+```

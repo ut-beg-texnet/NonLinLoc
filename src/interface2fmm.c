@@ -434,7 +434,7 @@ int ReadInterface2FmmInput(FILE* fp_input, VelModel * vel_model) {
         /* read include file params and set input to include file */
 
         if (strcmp(param, "INCLUDE") == 0) {
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include = 0;
@@ -445,7 +445,7 @@ int ReadInterface2FmmInput(FILE* fp_input, VelModel * vel_model) {
         /* read control params */
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading control params.");
             else
                 flag_control = 1;
@@ -455,7 +455,7 @@ int ReadInterface2FmmInput(FILE* fp_input, VelModel * vel_model) {
         /*read transform params */
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading transformation parameters.");
             else
                 flag_trans = 1;
@@ -465,7 +465,7 @@ int ReadInterface2FmmInput(FILE* fp_input, VelModel * vel_model) {
         /* read Input file name (INPfile) */
 
         if (strcmp(param, "IFINP") == 0) {
-            if ((istat = get_if_inpfile(vel_model, strchr(line, ' '))) < 0)
+            if ((istat = get_if_inpfile(vel_model, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading interface2fmm input parameters.");
             else
                 flag_inpfile = 1;
@@ -475,7 +475,7 @@ int ReadInterface2FmmInput(FILE* fp_input, VelModel * vel_model) {
         /* read output file name (OUTfile) */
 
         if (strcmp(param, "IFOUT") == 0) {
-            if ((istat = get_if_outfile(strchr(line, ' '))) < 0)
+            if ((istat = get_if_outfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading interface2fmm output file name.");
             else
                 flag_outfile = 1;
@@ -485,7 +485,7 @@ int ReadInterface2FmmInput(FILE* fp_input, VelModel * vel_model) {
         /* read grid params */
 
         if (strcmp(param, "IFGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0)
+            if ((istat = get_grid(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading grid parameters.");
             else
                 flag_grid = 1;

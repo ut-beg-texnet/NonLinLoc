@@ -289,7 +289,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read include file params and set input to include file
 
         if (strcmp(param, "INCLUDE") == 0) {
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing INCLUDE file.");
                 flag_include = 0;
@@ -300,7 +300,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read control params
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading CONTROL parameters.");
             else
                 flag_control = 1;
@@ -310,7 +310,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read output file name
 
         if (strcmp(param, "LCLOCFILES") == 0) {
-            if ((istat = get_lc_inpfile(strchr(line, ' '))) < 0)
+            if ((istat = get_lc_inpfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading LCLOCFILES parameters.");
             else
                 flag_inpfile = 1;
@@ -320,7 +320,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read output file name
 
         if (strcmp(param, "LCOUT") == 0) {
-            if ((istat = get_lc_outfile(strchr(line, ' '))) < 0)
+            if ((istat = get_lc_outfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading LCOUT parameters.");
             else
                 flag_outfile = 1;
@@ -330,7 +330,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read secondary phase filter
 
         if (strcmp(param, "LCPHFILTER") == 0) {
-            if ((istat = get_lc_phfilter(strchr(line, ' '))) < 0)
+            if ((istat = get_lc_phfilter(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading LCPHFILTER parameters.");
             else {
                 flag_lcfilter = 1;
@@ -342,7 +342,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read parameters
 
         if (strcmp(param, "LCPARAMS") == 0) {
-            if ((istat = get_lc_params(strchr(line, ' '))) < 0) {
+            if ((istat = get_lc_params(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LCPARAMS parameters.");
             } else {
                 flag_params = 1;
@@ -353,7 +353,7 @@ int Readloc_combineInput(FILE * fp_input) {
         // read filters
 
         if (strcmp(param, "LCPHSTAT") == 0) {
-            if ((istat = get_lc_phstat(strchr(line, ' '))) < 0) {
+            if ((istat = get_lc_phstat(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LCPHSTAT parameters.");
                 flag_phstat = 0;
             }

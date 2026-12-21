@@ -400,7 +400,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read include file params and set input to include file
 
         if (strcmp(param, "INCLUDE") == 0) {
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing INCLUDE file.");
                 flag_include = 0;
@@ -411,7 +411,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read control params
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading CONTROL parameters.");
             else
                 flag_control = 1;
@@ -421,7 +421,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read transform params
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading TRANS parameters.");
             else
                 flag_trans = 1;
@@ -431,7 +431,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         /* read file names */
 
         if (strcmp(param, "LOCFILES") == 0) {
-            if ((istat = GetNLLoc_Files(strchr(line, ' '))) < 0) {
+            if ((istat = GetNLLoc_Files(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading NLLoc output file name.");
             } else {
                 flag_nlloc_outfile = 1;
@@ -442,7 +442,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         /* read method */
 
         if (strcmp(param, "LOCMETH") == 0) {
-            if ((istat = GetNLLoc_Method(strchr(line, ' '))) < 0) {
+            if ((istat = GetNLLoc_Method(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading NLLoc method.");
                 flag_method = 0;
             }
@@ -452,7 +452,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         /* read phase identifier values */
 
         if (strcmp(param, "LOCPHASEID") == 0) {
-            if ((istat = GetPhaseID(strchr(line, ' '))) < 0) {
+            if ((istat = GetPhaseID(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading phase identifier values.");
                 flag_phase_id = 0;
             }
@@ -462,7 +462,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         /* read source params */
 
         if (strcmp(param, "LOCSRCE") == 0 || strcmp(param, "GTSRCE") == 0) {
-            if ((istat = GetNextSource(strchr(line, ' '))) < 0) {
+            if ((istat = GetNextSource(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading source params:");
                 nll_puterr(line);
             } else
@@ -474,7 +474,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read input file name
 
         if (strcmp(param, "LSLOCFILES") == 0) {
-            if ((istat = get_ls_inpfile(strchr(line, ' '))) < 0)
+            if ((istat = get_ls_inpfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading LSLOCFILES parameters.");
             else
                 flag_inpfile = 1;
@@ -484,7 +484,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read output file name
 
         if (strcmp(param, "LSOUT") == 0) {
-            if ((istat = get_ls_outfile(strchr(line, ' '))) < 0)
+            if ((istat = get_ls_outfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading LSOUT parameters.");
             else
                 flag_outfile = 1;
@@ -494,7 +494,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read grid params
 
         if (strcmp(param, "LSGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0) {
+            if ((istat = get_grid(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LSGRID parameters.");
             } else {
                 flag_grid = 1;
@@ -506,7 +506,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read grid params
 
         if (strcmp(param, "LSOUTGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0) {
+            if ((istat = get_grid(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LSOUTGRID parameters.");
             } else {
                 flag_out_grid = 1;
@@ -518,7 +518,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read parameters
 
         if (strcmp(param, "LSPARAMS") == 0) {
-            if ((istat = get_ls_params(strchr(line, ' '))) < 0) {
+            if ((istat = get_ls_params(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LSPARAMS parameters.");
             } else {
                 flag_params = 1;
@@ -529,7 +529,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         // read filters
 
         if (strcmp(param, "LSPHSTAT") == 0) {
-            if ((istat = get_ls_phstat(strchr(line, ' '))) < 0) {
+            if ((istat = get_ls_phstat(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LSPHSTAT parameters.");
                 flag_phstat = 0;
             }
@@ -539,7 +539,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         /* read stations */
 
         if (strcmp(param, "LSSTATIONS") == 0) {
-            if ((istat = get_ls_stations(strchr(line, ' '))) < 0) {
+            if ((istat = get_ls_stations(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LSSTATIONS parameters.");
                 flag_stations = 0;
             }
@@ -548,7 +548,7 @@ int ReadLoc2ssstInput(FILE * fp_input) {
         /* read grid mode names */
 
         if (strcmp(param, "LSMODE") == 0) {
-            if ((istat = get_ls_mode(strchr(line, ' '))) < 0) {
+            if ((istat = get_ls_mode(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading LSMODE mode.");
                 flag_mode = 0;
             }

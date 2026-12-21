@@ -99,7 +99,7 @@ int read_vel_mod_input(FILE* fp_input, char* param, char* line, int istat, int i
 
     if (strcmp(param, "SURFACE") == 0) { /* read surfrace desc */
         if ((istat = get_model_surface(model_surface, num_surfaces,
-                strchr(line, ' '), imessage)) < 0)
+                KeywordArgs(line), imessage)) < 0)
             fprintf(stderr, "ERROR: reading model surface.\n");
         else
             num_surfaces++;
@@ -110,7 +110,7 @@ int read_vel_mod_input(FILE* fp_input, char* param, char* line, int istat, int i
             fprintf(stderr, "ERROR: reading model layer: maximum number of layers (%d) exceeded.\n", MAX_LAYERS);
         } else {
             if ((istat = get_model_layer(model_layer, num_layers,
-                    strchr(line, ' '))) < 0)
+                    KeywordArgs(line))) < 0)
                 fprintf(stderr, "ERROR: reading model layer.\n");
             else
                 num_layers++;
@@ -119,7 +119,7 @@ int read_vel_mod_input(FILE* fp_input, char* param, char* line, int istat, int i
 
     if (strcmp(param, "ROUGH") == 0) { /* read rough bndry desc */
         if ((istat = get_model_rough(model_rough, num_rough,
-                strchr(line, ' '), fp_input)) < 0)
+                KeywordArgs(line), fp_input)) < 0)
             fprintf(stderr,
                 "ERROR: reading model rough layer.\n");
         else
@@ -128,47 +128,47 @@ int read_vel_mod_input(FILE* fp_input, char* param, char* line, int istat, int i
 
     if (strcmp(param, "VGRID") == 0) { /* read vel grid desc */
         if ((istat =
-                get_model_fdgrid(strchr(line, ' '), fp_input)) < 0)
+                get_model_fdgrid(KeywordArgs(line), fp_input)) < 0)
             fprintf(stderr, "ERROR: reading fdgrid model.\n");
     }
 
     if (strcmp(param, "DISK") == 0) { /* read disk desc */
         if ((istat = get_model_disk(model_disk, num_disks,
-                strchr(line, ' '))) < 0)
+                KeywordArgs(line))) < 0)
             fprintf(stderr, "ERROR: reading disk model.\n");
         num_disks += istat;
     }
 
     if (strcmp(param, "SPHERE") == 0) { /* read disk desc */
         if ((istat = get_model_sphere(model_sphere, num_spheres,
-                strchr(line, ' '))) < 0)
+                KeywordArgs(line))) < 0)
             fprintf(stderr, "ERROR: reading sphere model.\n");
         num_spheres += istat;
     }
 
     if (strcmp(param, "2DTO3DTRANS") == 0) /* read 2D to 3D trans */
-        if ((istat = Get2Dto3DTrans(strchr(line, ' '))) < 0)
+        if ((istat = Get2Dto3DTrans(KeywordArgs(line))) < 0)
             fprintf(stderr,
                 "ERROR: reading 2D to 3D tansformation.\n");
 
     if (strcmp(param, "VERTEX") == 0) /* read vertex */
-        if ((istat = get_model_vertex(strchr(line, ' '))) < 0)
+        if ((istat = get_model_vertex(KeywordArgs(line))) < 0)
             fprintf(stderr, "ERROR: reading vertex.\n");
 
     if (strcmp(param, "EDGE") == 0) /* read edge */
-        if ((istat = get_model_edge(strchr(line, ' '))) < 0)
+        if ((istat = get_model_edge(KeywordArgs(line))) < 0)
             fprintf(stderr, "ERROR: reading edge.\n");
 
     if (strcmp(param, "POLYGON2") == 0) /* read polygon */
-        if ((istat = get_model_poly(strchr(line, ' '), fp_input)) < 0)
+        if ((istat = get_model_poly(KeywordArgs(line), fp_input)) < 0)
             fprintf(stderr, "ERROR: reading 2D polygon.\n");
 
     if (strcmp(param, "POLYGON3") == 0) /* read polygon */
-        if ((istat = get_model_poly_3d(strchr(line, ' '), fp_input)) < 0)
+        if ((istat = get_model_poly_3d(KeywordArgs(line), fp_input)) < 0)
             fprintf(stderr, "ERROR: reading 3D polygon.\n");
 
     if (strcmp(param, "SOLID") == 0) /* read polygon */
-        if ((istat = get_model_solid(strchr(line, ' '), fp_input)) < 0)
+        if ((istat = get_model_solid(KeywordArgs(line), fp_input)) < 0)
             fprintf(stderr, "ERROR: reading solid.\n");
 
     return (istat);
