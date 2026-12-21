@@ -2139,7 +2139,7 @@ int ReadGrid2GMT_Input(FILE * fp_input) {
         /* read control params */
 
         if (strncmp(param, "CONTROL", 6) == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("Error reading control params.");
             else
                 flag_control = 1;
@@ -2155,7 +2155,7 @@ int ReadGrid2GMT_Input(FILE * fp_input) {
 
         // output map trans
         if (strncmp(param, "MAPTRANS", 8) == 0) {
-            if ((istat = get_transform(1, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(1, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR reading map transformation parameters.");
             else {
                 flag_trans = 1;
@@ -2164,7 +2164,7 @@ int ReadGrid2GMT_Input(FILE * fp_input) {
         }
         // input location trans
         if (strncmp(param, "TRANS", 5) == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR reading transformation parameters.");
             else {
                 flag_trans = 1;
@@ -2176,7 +2176,7 @@ int ReadGrid2GMT_Input(FILE * fp_input) {
         /* read grid params */
 
         if (strcmp(param, "MAPGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0)
+            if ((istat = get_grid(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading grid parameters.");
             else {
                 flag_grid = 1;

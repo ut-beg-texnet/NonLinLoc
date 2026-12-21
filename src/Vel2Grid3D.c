@@ -763,7 +763,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read include file params and set input to include file */
 
         if (strcmp(param, "INCLUDE") == 0) {
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include = 0;
@@ -774,7 +774,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read control params */
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading control params.");
             else
                 flag_control = 1;
@@ -784,7 +784,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /*read transform params */
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading transformation parameters.");
             else
                 flag_trans = 1;
@@ -794,7 +794,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read Input file name (INPfile) */
 
         if (strcmp(param, "VGINP") == 0) {
-            if ((istat = get_vg_inpfile(vel_model, strchr(line, ' '))) < 0)
+            if ((istat = get_vg_inpfile(vel_model, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading 3D Velocity input parameters.");
             else
                 flag_inpfile = 1;
@@ -804,7 +804,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read output file name (OUTfile) */
 
         if (strcmp(param, "VGOUT") == 0) {
-            if ((istat = get_vg_outfile(strchr(line, ' '))) < 0)
+            if ((istat = get_vg_outfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Vel2Grid3D output file name.");
             else
                 flag_outfile = 1;
@@ -814,7 +814,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read grid params */
 
         if (strcmp(param, "VGGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0)
+            if ((istat = get_grid(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading grid parameters.");
             else
                 flag_grid = 1;
@@ -825,7 +825,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read grid type (VGTYPE) */
 
         if (strcmp(param, "VGTYPE") == 0) {
-            if ((istat = get_vg_type(strchr(line, ' '))) < 0)
+            if ((istat = get_vg_type(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Vel2Grid3D grid type.");
             else
                 flag_type = 1;
@@ -835,7 +835,7 @@ int ReadVel2Grid3DInput(FILE* fp_input, VelModel * vel_model) {
         /* read clipping (VGCLIP) */
 
         if (strcmp(param, "VGCLIP") == 0) {
-            if ((istat = get_vg_clip(strchr(line, ' '))) < 0)
+            if ((istat = get_vg_clip(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Vel2Grid3D clipping.");
             else
                 flag_clip = 1;

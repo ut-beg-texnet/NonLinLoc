@@ -336,7 +336,7 @@ int ReadTime2AnglesInput(FILE* fp_input) {
         /* read include file params and set input to include file */
 
         if (strcmp(param, "INCLUDE") == 0)
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include = 0;
@@ -346,7 +346,7 @@ int ReadTime2AnglesInput(FILE* fp_input) {
         /* read control params */
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading control params.");
             else
                 flag_control = 1;
@@ -356,7 +356,7 @@ int ReadTime2AnglesInput(FILE* fp_input) {
         /* read grid mode names */
 
         if (strcmp(param, "TAMODE") == 0) {
-            if ((istat = get_grid_mode(strchr(line, ' '))) < 0)
+            if ((istat = get_grid_mode(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Time2Angles grid mode.");
             else
                 flag_grid_mode = 1;
@@ -366,7 +366,7 @@ int ReadTime2AnglesInput(FILE* fp_input) {
         /* read file names */
 
         if (strcmp(param, "TAFILES") == 0) {
-            if ((istat = get_ta_files(strchr(line, ' '))) < 0)
+            if ((istat = get_ta_files(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading Time2Angles file names.");
             else
                 flag_outfile = 1;
@@ -376,7 +376,7 @@ int ReadTime2AnglesInput(FILE* fp_input) {
         /* read source params */
 
         if (strcmp(param, "TASRCE") == 0 || strcmp(param, "GTSRCE") == 0) {
-            if ((istat = GetNextSource(strchr(line, ' '))) < 0) {
+            if ((istat = GetNextSource(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading source params:");
                 nll_puterr(line);
             } else
@@ -386,7 +386,7 @@ int ReadTime2AnglesInput(FILE* fp_input) {
         /*read transform params */
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading transformation parameters.");
             else
                 flag_trans = 1;

@@ -490,7 +490,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read include file params and set input to include file */
 
         if (strcmp(param, "INCLUDE") == 0) {
-            if ((istat = GetIncludeFile(strchr(line, ' '),
+            if ((istat = GetIncludeFile(KeywordArgs(line),
                     &fp_input)) < 0) {
                 nll_puterr("ERROR: processing include file.");
                 flag_include = 0;
@@ -501,7 +501,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read control params */
 
         if (strcmp(param, "CONTROL") == 0) {
-            if ((istat = get_control(strchr(line, ' '))) < 0)
+            if ((istat = get_control(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading control params.");
             else
                 flag_control = 1;
@@ -511,7 +511,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /*read transform params */
 
         if (strcmp(param, "TRANS") == 0) {
-            if ((istat = get_transform(0, strchr(line, ' '))) < 0)
+            if ((istat = get_transform(0, KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading transformation parameters.");
             else
                 flag_trans = 1;
@@ -521,7 +521,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read Input file name (INPfile) */
 
         if (strcmp(param, "FGINP") == 0) {
-            if ((istat = get_fg_inpfile(strchr(line, ' '))) < 0)
+            if ((istat = get_fg_inpfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading 3D Velocity input parameters.");
             else
                 flag_inpfile = 1;
@@ -531,7 +531,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read output file name  */
 
         if (strcmp(param, "FGOUT") == 0) {
-            if ((istat = get_fg_outfile(strchr(line, ' '))) < 0)
+            if ((istat = get_fg_outfile(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading fmm2grid output file name.");
             else
                 flag_outfile = 1;
@@ -540,7 +540,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read source params */
 
         if (strcmp(param, "FGSRCE") == 0) {
-            if ((istat = GetNextSource(strchr(line, ' '))) < 0) {
+            if ((istat = GetNextSource(KeywordArgs(line))) < 0) {
                 nll_puterr("ERROR: reading source params:");
                 nll_puterr(line);
             } else
@@ -551,7 +551,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read grid params */
 
         if (strcmp(param, "FGGRID") == 0) {
-            if ((istat = get_grid(strchr(line, ' '))) < 0)
+            if ((istat = get_grid(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading grid parameters.");
             else
                 flag_grid = 1;
@@ -562,7 +562,7 @@ int ReadFmm2GridInput(FILE* fp_input) {
         /* read path phase code */
 
         if (strcmp(param, "FGPATHPHASECODE") == 0) {
-            if ((istat = get_fg_type(strchr(line, ' '))) < 0)
+            if ((istat = get_fg_type(KeywordArgs(line))) < 0)
                 nll_puterr("ERROR: reading fmm2grid path phase code.");
             else
                 flag_path_phase_code = 1;

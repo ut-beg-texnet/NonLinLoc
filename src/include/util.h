@@ -83,6 +83,7 @@ int checkRangeDouble(const char * name, const char * param, double val,
 
 /*** function to copy a word read with scanf "%s" into dest, cut with a warning if too long */
 int CopyWordCut(char *dest, size_t dest_size, const char *word, const char *what);
+char *KeywordArgs(char *line);
 
 /* misc structures */
 
