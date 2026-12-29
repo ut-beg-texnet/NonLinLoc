@@ -10484,6 +10484,7 @@ int ReadNLLoc_Input(FILE* fp_input, char** param_line_array, int n_param_lines) 
     int flag_include_file = 1;
 
     int ok_search_pdf = 1;
+    int ok_topo_surface = 1;
 
 
     char **param_lines;
@@ -10835,13 +10836,14 @@ patch below fixes this problem.
         }
 
 
-        /* read surface time delay params */
-
+        /* A missing directive is optional, a failed mask is not. */
         if (strcmp(param, "LOCTOPO_SURFACE") == 0) {
-            if ((istat = GetTopoSurface(strchr(line, ' '))) < 0)
-                nll_puterr("ERROR: reading Topo Surface parameters.");
-            else
+            if ((istat = GetTopoSurface(strpbrk(line, " \t"))) < 0) {
+                nll_puterr("ERROR: reading LOCTOPO_SURFACE. Expected GMT grdinfo and grd2xyz -Z data (ASCII or .bin/.bin.hdr), not XYZ triplets.");
+                ok_topo_surface = 0;
+            } else {
                 flag_topo_surface = 1;
+            }
         }
 
 
@@ -11013,7 +11015,7 @@ patch below fixes this problem.
         sprintf(MsgStr, "INFO: no Time Delay (LOCDELAY) params read.");
         nll_putmsg(2, MsgStr);
     }
-    if (!flag_topo_surface) {
+    if (ok_topo_surface && !flag_topo_surface) {
         sprintf(MsgStr, "INFO: no Topo Surface (LOCTOPO_SURFACE) params read.");
         nll_putmsg(2, MsgStr);
     }
@@ -11045,7 +11047,7 @@ patch below fixes this problem.
 
 
 
-    return (test_search_pdf * ok_search_pdf *
+    return (test_search_pdf * ok_search_pdf * ok_topo_surface *
             flag_include_file * flag_control * flag_outfile * flag_grid *
             flag_search *
             flag_method * flag_gauss * flag_qual2err * flag_trans - 1);
@@ -12215,7 +12217,7 @@ int GetTimeDelays(char* line1) {
     return (0);
 }
 
-/** function to read topo surface (GMT GRD file with x=long, y=lat, z=delay in sec ***/
+/** function to read topo surface (GMT GRD file with x=long, y=lat, z=elevation in metres) ***/
 
 int GetTopoSurface(char* line1) {
 
@@ -12225,9 +12227,12 @@ int GetTopoSurface(char* line1) {
 
     // initialize topo surface fields
     topo_surface = model_surface + (MAX_SURFACES - 1);
+    topo_surface->hdr = NULL;
+    topo_surface->zdata = NULL;
     topo_surface_index = MAX_SURFACES - 1;
 
-    sscanf(line1, "%s %d", topo_surface->grd_file, &idump_decimation);
+    if (line1 == NULL || sscanf(line1, "%1023s %d", topo_surface->grd_file, &idump_decimation) < 1)
+        return (-1);
 
     sprintf(MsgStr, "LOCTOPO_SURFACE:  GMT GRD File: %s  Dump to file decimation: %d", topo_surface->grd_file, idump_decimation);
     nll_putmsg(3, MsgStr);
