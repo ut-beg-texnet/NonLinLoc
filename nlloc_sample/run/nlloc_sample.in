@@ -539,6 +539,13 @@ LOCANGLES ANGLES_YES 5
 #    gmtGrdFile (string) path and file name of a GMT grid2xyz ascii (*.asc) or binary (*.bin and *.bin.hdr) file(s) defining the topographic surface in coordinates lat(deg)/long(deg)/elev(m)
 #    flagDumpDecimation (integer) if flagDumpDecimation > 0 write surface data to x-y-z-elev file using decimation factor flagDumpDecimation . Output file is in NLL Scatter file format; this format can be plotted in SeismicityViewer.
 #
+# The file must include the GMT grdinfo header. A list of latitude, longitude
+# and elevation triples is not a grid. Use longitude for x and latitude for y.
+# Elevations are in metres, positive above sea level and negative below it.
+# Cover the entire search area: outside the grid the mask cannot exclude a location.
+# Use the same registration for header and data. Gridline (formerly Normal)
+# samples are on nodes, Pixel samples are at cell centres.
+#
 # Note: To convert topo.grd to GMT ascii grid format, use:
 #        grdinfo topo.grd > topo.grd.asc
 #        grd2xyz topo.grd -Z >> topo.grd.asc

@@ -732,13 +732,8 @@ int read_grd(struct surface *ps, int imessage) {
     // check if binary file with ascii header file
     // grd file is GMT grd2xyz -ZTLd binary with matching ASCII GMT grdinfo header file <grd_file>.hdr
     // 20170911 AJL - added to support compact binary surface files
-    //printf("DEBUG: read_grd: grid filename extension: %s\n", ps->grd_file + (strlen(ps->grd_file) - 4));
-    if (strcmp(ps->grd_file + (strlen(ps->grd_file) - 4), ".bin") == 0) { // grid filename ends in ".bin", assume binary with ascii header
-        ps->isHdrBinaryPair = 1;
-    } else {
-        ps->isHdrBinaryPair = 0;
-    }
-
+    size_t len = strlen(ps->grd_file);
+    ps->isHdrBinaryPair = len >= 4 && strcmp(ps->grd_file + len - 4, ".bin") == 0;
 
     /* open grd file */
 
@@ -757,8 +752,9 @@ int read_grd(struct surface *ps, int imessage) {
 
     /* allocate and read grd file header */
 
-    if ((ps->hdr = (struct grd_hdr *) malloc(sizeof (struct grd_hdr))) == NULL) {
+    if ((ps->hdr = calloc(1, sizeof *ps->hdr)) == NULL) {
         fprintf(stderr, "ERROR: Cannot allocate grd header memory.\n");
+        fclose(fp_grd);
         return (-1);
     }
 
@@ -815,12 +811,17 @@ int read_grd(struct surface *ps, int imessage) {
     if (imessage)
         printf("phline: \"%s\"\n", phline);
     istat = sscanf(hline, "%s %s", filename, regstr);
-    if (strcmp(regstr, "Normal") == 0) {
+    if (istat != 2)
+        goto invalid_header;
+    // GMT now calls the legacy Normal (node-centred) registration Gridline.
+    if (strcmp(regstr, "Normal") == 0 || strcmp(regstr, "Gridline") == 0) {
         (ps->hdr)->node_offset = 0;
         ps->pix_shift = 0.5;
-    } else {
+    } else if (strcmp(regstr, "Pixel") == 0) {
         (ps->hdr)->node_offset = 1;
         ps->pix_shift = 0.0;
+    } else {
+        goto invalid_header;
     }
     if (imessage) {
         printf("sscanf istat=%d\n", istat);
@@ -842,9 +843,11 @@ int read_grd(struct surface *ps, int imessage) {
     }
     if (imessage)
         printf("phline: \"%s\"\n", phline);
-    istat = sscanf(hline, "%s x_min: %lf x_max: %lf x_inc: %lf %*s %s %*s %d",
+    istat = sscanf(hline, "%s x_min: %lf x_max: %lf x_inc: %lf %*s %79s %*s %d",
             filename, &(ps->hdr)->x_min, &(ps->hdr)->x_max, &(ps->hdr)->x_inc,
             (ps->hdr)->x_units, &(ps->hdr)->nx);
+    if (istat != 6 || ps->hdr->nx <= 0 || !(ps->hdr->x_inc > 0.0))
+        goto invalid_header;
     if (imessage) {
         printf("sscanf istat=%d\n", istat);
         printf("%lf\t/* Minimum x-value of region */\n", (ps->hdr)->x_min);
@@ -860,10 +863,11 @@ int read_grd(struct surface *ps, int imessage) {
     }
     if (imessage)
         printf("phline: \"%s\"\n", phline);
-    // 20250110 AJL - Bug fix //istat = sscanf(hline, "%s y_min: %lf y_max: %lf y_inc: %lf %*s %s ny: %d",
-    istat = sscanf(hline, "%s y_min: %lf y_max: %lf y_inc: %lf %*s %s %*s %d",
+    istat = sscanf(hline, "%s y_min: %lf y_max: %lf y_inc: %lf %*s %79s %*s %d",
             filename, &(ps->hdr)->y_min, &(ps->hdr)->y_max, &(ps->hdr)->y_inc,
             (ps->hdr)->y_units, &(ps->hdr)->ny);
+    if (istat != 6 || ps->hdr->ny <= 0 || !(ps->hdr->y_inc > 0.0))
+        goto invalid_header;
     if (imessage) {
         printf("sscanf istat=%d\n", istat);
         printf("%lf\t/* Minimum y-value of region */\n", (ps->hdr)->y_min);
@@ -890,8 +894,14 @@ int read_grd(struct surface *ps, int imessage) {
     }
     if (imessage)
         printf("phline: \"%s\"\n", phline);
-    istat = sscanf(hline, "%s z_min: %lf z_max: %lf %*s %s",
-            filename, &(ps->hdr)->z_min, &(ps->hdr)->z_max, (ps->hdr)->z_units);
+    // GMT 6 uses v_min/v_max for the grid values. The unit name is optional.
+    istat = sscanf(hline, "%s z_min: %lf z_max: %lf %*s %79s",
+            filename, &ps->hdr->z_min, &ps->hdr->z_max, ps->hdr->z_units);
+    if (istat < 3)
+        istat = sscanf(hline, "%s v_min: %lf v_max: %lf %*s %79s",
+                filename, &ps->hdr->z_min, &ps->hdr->z_max, ps->hdr->z_units);
+    if (istat < 3)
+        goto invalid_header;
     if (imessage) {
         printf("sscanf istat=%d\n", istat);
         printf("%lf\t/* Minimum z-value in data set */\n", (ps->hdr)->z_min);
@@ -907,6 +917,8 @@ int read_grd(struct surface *ps, int imessage) {
         printf("phline: \"%s\"\n", phline);
     istat = sscanf(hline, "%s  scale_factor: %lf add_offset: %lf",
             filename, &(ps->hdr)->z_scale_factor, &(ps->hdr)->z_add_offset);
+    if (istat != 3)
+        goto invalid_header;
     if (imessage) {
         printf("sscanf istat=%d\n", istat);
         printf("%lf\t/* Factor to multiply z-values after read */\n",
@@ -917,7 +929,7 @@ int read_grd(struct surface *ps, int imessage) {
 
     // allocate and read grd data
 
-    idatasize = (ps->hdr)->nx * (ps->hdr)->ny;
+    idatasize = (long) ps->hdr->nx * ps->hdr->ny;
     if ((ps->zdata = (float *) malloc((size_t) (idatasize * sizeof (float)))) == NULL) {
         fprintf(stderr, "ERROR: Cannot allocate array for grd z data.\n");
         fclose(fp_grd);
@@ -927,7 +939,7 @@ int read_grd(struct surface *ps, int imessage) {
     if (ps->isHdrBinaryPair) { // 20170911 AJL - added to support compact binary surface files
         fclose(fp_grd);
         sprintf(grdfilename, "%s", ps->grd_file);
-        if ((fp_grd = fopen(grdfilename, "r")) == NULL) {
+        if ((fp_grd = fopen(grdfilename, "rb")) == NULL) {
             fprintf(stderr, "ERROR: Cannot open binary surface grd file:\n");
             fprintf(stderr, "  %s\n", grdfilename);
             return (-1);
@@ -977,6 +989,12 @@ int read_grd(struct surface *ps, int imessage) {
 
     return (0);
 
+invalid_header:
+    fprintf(stderr, "ERROR: Invalid GMT grdinfo header in %s: %s", grdfilename, hline);
+    fclose(fp_grd);
+    free(ps->hdr);
+    ps->hdr = NULL;
+    return (-1);
 }
 
 /*** function to free surface structure */
